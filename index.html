@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Huzaifa Nasir — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0a10',
+            surface: '#12101a',
+            coral: '#ff7b54',
+            rose: '#ff5e7e',
+            amber: '#ffb347',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0b0a10;
+      --bg-elevated: rgba(18, 16, 26, 0.88);
+      --bg-card: rgba(20, 18, 30, 0.86);
+      --text-primary: #f5f4f8;
+      --text-secondary: #a6a2b8;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --accent-grad: linear-gradient(135deg, #ffb347 0%, #ff7b54 55%, #ff5e7e 100%);
+    }
+
+    html:not(.dark) {
+      --bg-primary: #f7f6fb;
+      --bg-elevated: rgba(255, 255, 255, 0.9);
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --text-primary: #14121d;
+      --text-secondary: #524e66;
+      --border-subtle: rgba(20, 18, 29, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .text-gradient {
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-gradient {
+      background: var(--accent-grad);
+      box-shadow: 0 10px 30px -10px rgba(255, 123, 84, 0.55);
+    }
+
+    .btn-gradient:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+    }
+
+    .skill-pill {
+      position: relative;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    html:not(.dark) .skill-pill {
+      background: rgba(20, 18, 29, 0.03);
+    }
+
+    .skill-pill:hover {
+      border-color: rgba(255, 123, 84, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .skill-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #ff8c42;
+      box-shadow: 0 0 10px rgba(255, 140, 66, 0.9);
+    }
+
+    .json-key { color: #ff9e64; }
+    .json-str { color: #7ee787; }
+    .json-punc { color: #8b86a3; }
+
+    @keyframes pulseFlow {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .flow-dot {
+      animation: pulseFlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes yellowCaretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    .typewriter-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-left: 3px;
+      vertical-align: -0.14em;
+      background-color: #facc15;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
+      animation: yellowCaretBlink 0.75s steps(1, end) infinite;
+    }
+
+    #network-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--accent-grad);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-coral/30 selection:text-white">
+  <!-- Subtle dot/node network background canvas -->
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top scroll progress indicator -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 btn-gradient transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="site-header" class="sticky top-0 z-40 border-b border-white/10 backdrop-blur-md" style="background: var(--bg-elevated);">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-3 rounded-xl focus:outline-none">
+        <span id="brand-monogram" class="font-mono text-2xl font-extrabold tracking-tight text-gradient">MHN</span>
+        <span id="brand-name" class="text-base font-semibold tracking-tight sm:text-lg">Muhammad Huzaifa Nasir</span>
+      </a>
+
+      <nav class="hidden items-center gap-5 text-xs font-medium lg:flex xl:text-sm" style="color: var(--text-secondary);">
+        <a href="#about" class="hover:text-coral transition-colors">01 About</a>
+        <a href="#skills" class="hover:text-coral transition-colors">02 Skills</a>
+        <a href="#experience" class="hover:text-coral transition-colors">03 Experience</a>
+        <a href="#projects" class="hover:text-coral transition-colors">04 Projects</a>
+        <a href="#github" class="hover:text-coral transition-colors">05 GitHub</a>
+        <a href="#education" class="hover:text-coral transition-colors">06 Education</a>
+        <a href="#contact" class="hover:text-coral transition-colors">07 Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-amber-300 transition hover:border-coral/60"
+        >
+          <span id="theme-icon"></span>
+        </button>
+
+        <button
+          id="drawer-open"
+          type="button"
+          aria-label="Open navigation menu"
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-coral/60 lg:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Mobile/Tablet Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <aside class="relative ml-auto flex h-full w-80 max-w-[88vw] flex-col justify-between border-l border-white/10 p-6 glass-card">
+      <div>
+        <div class="flex items-center justify-end">
+          <button
+            id="drawer-close"
+            type="button"
+            aria-label="Close navigation menu"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="mt-6 flex flex-col gap-2 text-lg font-medium">
+          <a href="#about" data-nav="about" class="drawer-link flex items-center gap-4 rounded-xl px-4 py-3 hover:bg-white/5">
+            <span class="font-mono text-sm text-coral">01</span> About
+          </a>
+          <a href="#skills" data-nav="skills" class="drawer-link flex items-center gap-4 rounded-xl px-4 py-3 hover:bg-white/5">
+            <span class="font-mono text-sm text-coral">02</span> Skills
+          </a>
+          <a href="#experience" data-nav="experience" class="drawer-link flex items-center gap-4 rounded-xl px-4 py-3 hover:bg-white/5">
+            <span class="font-mono text-sm text-coral">03</span> Experience
+          </a>
+          <a href="#projects" data-nav="projects" class="drawer-link flex items-center gap-4 rounded-xl px-4 py-3 hover:bg-white/5">
+            <span class="font-mono text-sm text-coral">04</span> Projects
+          </a>
+          <a href="#github" data-nav="github" class="drawer-link flex items-center gap-4 rounded-xl px-4 py-3 hover:bg-white/5">
+            <span class="font-mono text-sm text-coral">05</span> GitHub
+          </a>
+          <a href="#education" data-nav="education" class="drawer-link flex items-center gap-4 rounded-xl px-4 py-3 hover:bg-white/5">
+            <span class="font-mono text-sm text-coral">06</span> Education
+          </a>
+          <a href="#contact" data-nav="contact" class="drawer-link flex items-center gap-4 rounded-xl px-4 py-3 hover:bg-white/5">
+            <span class="font-mono text-sm text-coral">07</span> Contact
+          </a>
+        </div>
+      </div>
+      <p class="font-mono text-xs" style="color: var(--text-secondary);">FAST-NUCES BS AI • Semester 3</p>
+    </aside>
+  </div>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6 sm:pt-16">
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <p id="hero-greeting" class="font-mono text-base text-coral sm:text-lg">Hi, I'm</p>
+        <h1 id="hero-headline" class="text-4xl font-extrabold leading-[1.05] tracking-tight text-gradient sm:text-6xl">
+          Muhammad Huzaifa Nasir
+        </h1>
+        <div class="space-y-1.5">
+          <p id="hero-role" class="text-xl font-semibold sm:text-2xl">BS AI (3rd Semester) at FAST-NUCES</p>
+          <p id="hero-focus-line" class="font-mono text-sm sm:text-base" style="color: var(--text-secondary);">
+            Working on <span id="hero-focus-typed" class="font-medium" style="color: var(--text-primary);"></span><span class="typewriter-caret" aria-hidden="true"></span>
+          </p>
+        </div>
+        <p id="hero-summary" class="max-w-xl text-base leading-relaxed sm:text-lg" style="color: var(--text-secondary);">
+          Frontend developer and BS AI student at FAST-NUCES with 1.5 years of software engineering study in China, building clean interfaces, logic circuits, and vision prototypes.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#projects"
+            class="btn-gradient inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-slate-950 transition"
+          >
+            <span>↓</span> View Projects
+          </a>
+          <button
+            id="download-resume-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold transition hover:border-coral/60"
+          >
+            <span>↓</span> Download Resume
+          </button>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full px-4 py-3.5 text-sm font-medium transition hover:text-coral"
+            style="color: var(--text-secondary);"
+          >
+            <span>✈</span> Contact Me
+          </a>
+        </div>
+
+        <!-- Social Icon Links -->
+        <div id="social-links" class="flex items-center gap-3 pt-1"></div>
+      </div>
+
+      <!-- macOS-window profile.json Card -->
+      <div class="lg:col-span-5">
+        <div class="glass-card overflow-hidden rounded-2xl shadow-2xl">
+          <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+            <div class="flex items-center gap-2">
+              <span class="h-3 w-3 rounded-full bg-[#ff5f56]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#ffbd2e]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#27c93f]"></span>
+              <span class="ml-2 font-mono text-xs" style="color: var(--text-secondary);">profile.json</span>
+            </div>
+            <button
+              id="copy-json-btn"
+              type="button"
+              class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs transition hover:border-coral/60 hover:text-coral"
+            >
+              Copy JSON
+            </button>
+          </div>
+          <pre id="profile-json-code" class="overflow-x-auto p-5 font-mono text-xs leading-relaxed sm:text-sm"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / About Narrative Section -->
+    <section id="about" class="mt-24 scroll-mt-24">
+      <div class="flex items-center gap-2 font-mono text-sm">
+        <span class="text-coral">01</span>
+        <span style="color: var(--text-secondary);">/</span>
+        <span>About</span>
+      </div>
+      <h2 id="about-heading" class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+        Code foundations, shipped with clarity
+      </h2>
+      <div class="mt-4 h-1 w-16 rounded-full btn-gradient"></div>
+      <div id="about-paragraphs" class="mt-6 max-w-3xl space-y-5 text-base leading-relaxed sm:text-lg" style="color: var(--text-secondary);"></div>
+    </section>
+
+    <!-- 02 / Skills & Capabilities Section -->
+    <section id="skills" class="mt-24 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-sm">
+            <span class="text-coral">02</span>
+            <span style="color: var(--text-secondary);">/</span>
+            <span>Skills</span>
+          </div>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">What I work with</h2>
+          <div id="skills-meta" class="mt-2 flex flex-wrap items-center gap-3 font-mono text-xs sm:text-sm" style="color: var(--text-secondary);"></div>
+        </div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          FAST-NUCES Sem 3 Stack
+        </span>
+      </div>
+
+      <!-- Impact KPI Strip -->
+      <div id="kpi-grid" class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3"></div>
+
+      <!-- Domain Cards with Diagrams -->
+      <div id="domain-cards-grid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2"></div>
+
+      <!-- Icon Tile Grids -->
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="font-mono text-sm uppercase tracking-wider text-coral">Languages</h3>
+          <div id="languages-grid" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="font-mono text-sm uppercase tracking-wider text-coral">Frontend & Tooling</h3>
+          <div id="tooling-grid" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Experience Timeline -->
+    <section id="experience" class="mt-24 scroll-mt-24">
+      <div class="flex items-center gap-2 font-mono text-sm">
+        <span class="text-coral">03</span>
+        <span style="color: var(--text-secondary);">/</span>
+        <span>Experience</span>
+      </div>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Academic & engineering journey</h2>
+      <div class="mt-4 h-1 w-16 rounded-full btn-gradient"></div>
+
+      <div id="experience-pills" class="mt-6 flex flex-wrap gap-2"></div>
+
+      <div class="timeline-line relative mt-8 space-y-6 pl-8" id="experience-timeline"></div>
+    </section>
+
+    <!-- 04 / Projects Section -->
+    <section id="projects" class="mt-24 scroll-mt-24">
+      <div class="flex items-center gap-2 font-mono text-sm">
+        <span class="text-coral">04</span>
+        <span style="color: var(--text-secondary);">/</span>
+        <span>Projects</span>
+      </div>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Things I have built</h2>
+      <div class="mt-4 h-1 w-16 rounded-full btn-gradient"></div>
+      <div id="projects-grid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2"></div>
+    </section>
+
+    <!-- 05 / Live GitHub Showcase -->
+    <section id="github" class="mt-24 scroll-mt-24">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-sm">
+            <span class="text-coral">05</span>
+            <span style="color: var(--text-secondary);">/</span>
+            <span>GitHub</span>
+          </div>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight">Live from GitHub</h2>
+          <p class="mt-1 text-sm" style="color: var(--text-secondary);">
+            Public profile & repositories from GitHub REST API with graceful fallback cards.
+          </p>
+        </div>
+
+        <form id="github-form" class="flex w-full gap-2 sm:w-auto">
+          <input
+            id="github-username-input"
+            type="text"
+            aria-label="GitHub username"
+            placeholder="Huzaifa-Nasir-123"
+            class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 font-mono text-sm focus:border-coral focus:outline-none sm:w-52"
+          />
+          <button
+            type="submit"
+            class="btn-gradient shrink-0 rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-950 transition"
+          >
+            Load
+          </button>
+        </form>
+      </div>
+
+      <div id="github-status" class="mt-4 font-mono text-xs text-amber-300"></div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div id="github-profile-card" class="glass-card rounded-2xl p-6 lg:col-span-5"></div>
+        <div class="space-y-4 lg:col-span-7">
+          <div id="github-repos-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Education -->
+    <section id="education" class="mt-24 scroll-mt-24">
+      <div class="flex items-center gap-2 font-mono text-sm">
+        <span class="text-coral">06</span>
+        <span style="color: var(--text-secondary);">/</span>
+        <span>Education</span>
+      </div>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Education</h2>
+      <div class="mt-4 h-1 w-16 rounded-full btn-gradient"></div>
+
+      <div class="glass-card mt-6 rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="btn-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl text-slate-950">🎓</div>
+            <div>
+              <h3 class="text-xl font-bold">BS Artificial Intelligence — Semester 3</h3>
+              <p class="mt-1 font-mono text-sm text-coral">FAST-NUCES</p>
+              <p class="mt-1 font-mono text-xs" style="color: var(--text-secondary);">Pakistan • In Progress</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
+            ● Active Student
+          </span>
+        </div>
+
+        <div class="mt-6 h-2.5 overflow-hidden rounded-full bg-white/10">
+          <div class="h-full w-[37.5%] rounded-full btn-gradient"></div>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-white/10 bg-black/25 p-4">
+          <div class="font-mono text-xs text-amber-300">Prior International Study</div>
+          <p class="mt-1 text-sm" style="color: var(--text-secondary);">
+            1.5 years of software engineering study in China, including hands-on prototyping for a Drone & Fire Detector system.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / Contact Section -->
+    <section id="contact" class="mt-24 scroll-mt-24">
+      <div class="flex items-center gap-2 font-mono text-sm">
+        <span class="text-coral">07</span>
+        <span style="color: var(--text-secondary);">/</span>
+        <span>Contact</span>
+      </div>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Let's build something clear.</h2>
+      <div class="mt-4 h-1 w-16 rounded-full btn-gradient"></div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="space-y-4 lg:col-span-5">
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+              ● Open to internships & projects
+            </span>
+            <p class="font-mono text-sm" style="color: var(--text-secondary);">Pakistan (FAST-NUCES)</p>
+            <p id="live-clock" class="font-mono text-sm text-amber-300">GMT+5 local time</p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="skill-pill rounded-xl px-3 py-1.5 font-mono text-xs">Frontend UI</span>
+              <span class="skill-pill rounded-xl px-3 py-1.5 font-mono text-xs">C / C++ / Java</span>
+              <span class="skill-pill rounded-xl px-3 py-1.5 font-mono text-xs">Python & CV</span>
+            </div>
+          </div>
+
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="glass-card flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left transition hover:border-coral/60"
+          >
+            <div>
+              <div class="font-mono text-xs" style="color: var(--text-secondary);">Email</div>
+              <div id="contact-email-text" class="font-mono text-sm font-semibold">nhuzaifa480@gmail.com</div>
+            </div>
+            <span class="font-mono text-xs text-coral">Copy</span>
+          </button>
+
+          <a
+            id="contact-email-link"
+            href="mailto:nhuzaifa480@gmail.com"
+            class="btn-gradient flex w-full items-center justify-center rounded-2xl px-6 py-3.5 text-sm font-semibold text-slate-950 transition"
+          >
+            Send Direct Email
+          </a>
+        </div>
+
+        <form id="contact-form" class="glass-card rounded-2xl p-6 space-y-4 lg:col-span-7">
+          <h3 class="text-xl font-bold">Send a message</h3>
+          <div>
+            <label for="c-name" class="block font-mono text-xs uppercase tracking-wider" style="color: var(--text-secondary);">Name</label>
+            <input id="c-name" type="text" required placeholder="Your name" class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm focus:border-coral focus:outline-none" />
+          </div>
+          <div>
+            <label for="c-email" class="block font-mono text-xs uppercase tracking-wider" style="color: var(--text-secondary);">Email</label>
+            <input id="c-email" type="email" required placeholder="you@example.com" class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm focus:border-coral focus:outline-none" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="c-msg" class="block font-mono text-xs uppercase tracking-wider" style="color: var(--text-secondary);">Message</label>
+              <span id="msg-char-count" class="font-mono text-xs" style="color: var(--text-secondary);">0/2000</span>
+            </div>
+            <textarea id="c-msg" rows="4" maxlength="2000" required placeholder="Tell me a little about the role or project..." class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm focus:border-coral focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="btn-gradient flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold text-slate-950 transition">
+            <span>✈</span> Send message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 backdrop-blur-md" style="background: var(--bg-elevated);">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-4">
+          <span id="footer-monogram" class="font-mono text-3xl font-extrabold tracking-tight text-gradient">MHN</span>
+          <div>
+            <div id="footer-name" class="text-base font-bold">Muhammad Huzaifa Nasir</div>
+            <div id="footer-subtitle" class="text-sm" style="color: var(--text-secondary);">
+              BS AI (Sem 3) · FAST-NUCES, Pakistan
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            id="footer-gh-link"
+            href="https://github.com/Huzaifa-Nasir-123"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-coral/60 hover:text-coral"
+          >
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+            </svg>
+          </a>
+          <a
+            id="footer-li-link"
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 font-mono text-sm font-bold transition hover:border-coral/60 hover:text-coral"
+          >
+            in
+          </a>
+          <a
+            id="footer-mail-link"
+            href="mailto:nhuzaifa480@gmail.com"
+            aria-label="Email"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-coral/60 hover:text-coral"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-coral/60 bg-coral/10 text-coral transition hover:bg-coral/20"
+          >
+            ↑
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-white/10 pt-6 text-center font-mono text-xs" style="color: var(--text-secondary);">
+        © <span id="footer-year">2026</span> <span id="footer-copyright-name">Muhammad Huzaifa Nasir</span>. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-300"
+  >
+    <div class="glass-card flex items-center gap-2.5 rounded-full border-coral/50 px-5 py-3 text-sm font-medium shadow-xl">
+      <span class="h-2 w-2 rounded-full bg-coral"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    const PORTFOLIO_CONFIG = {
+      monogram: 'MHN',
+      name: 'Muhammad Huzaifa Nasir',
+      greeting: "Hi, I'm",
+      headline: 'Muhammad Huzaifa Nasir',
+      role: 'BS AI (3rd Semester) at FAST-NUCES',
+      focusLabel: 'Working on',
+      focusItems: ['Frontend', 'C', 'C++', 'Java', 'Python', 'DLD Circuits'],
+      focusHighlight: 'Frontend, C, C++, Java & Python',
+      summary:
+        'Frontend developer and BS AI student at FAST-NUCES with 1.5 years of software engineering study in China, building clean interfaces, logic circuits, and vision prototypes.',
+      email: 'nhuzaifa480@gmail.com',
+      githubUsername: 'Huzaifa-Nasir-123',
+      linkedinUrl: 'https://linkedin.com',
+      footerSubtitle: 'BS AI (Sem 3) · FAST-NUCES, Pakistan',
+      resumeFilename: 'Muhammad-Huzaifa-Nasir-Resume.txt',
+      // Paste a clean, unedited portrait data URL or local path (e.g. './avatar.jpg')
+      avatarUrl: 'https://placehold.co/160x160/181523/ff9a5a?text=MHN',
+      socials: [
+        { label: 'GitHub', href: 'https://github.com/Huzaifa-Nasir-123', icon: 'github' },
+        { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
+        { label: 'Email', href: 'mailto:nhuzaifa480@gmail.com', icon: 'mail' },
+      ],
+      profileJson: {
+        name: 'Muhammad Huzaifa Nasir',
+        degree: 'BS AI (Semester 3)',
+        university: 'FAST-NUCES',
+        github: 'Huzaifa-Nasir-123',
+        email: 'nhuzaifa480@gmail.com',
+        skills: ['Frontend', 'Python', 'C', 'C++', 'Java'],
+        china_study: '1.5 years Software Engineering',
+        projects: ['DLD Quiz Buzzer System', 'Drone & Fire Detector'],
+      },
+      about: {
+        heading: 'Code foundations, shipped with clarity',
+        paragraphs: [
+          'I am a 3rd-semester BS Artificial Intelligence student at FAST-NUCES focusing on frontend web development, structured programming in C, C++, and Java, and Python workflows.',
+          'Before continuing my degree at FAST-NUCES, I spent 1.5 years studying software engineering in China, where I gained exposure to engineering discipline and built a Drone & Fire Detector prototype.',
+          'In coursework, I enjoy turning logic concepts into working builds—from DLD Quiz Buzzer circuits to responsive interfaces and clean Git repositories.',
+        ],
+      },
+      domainsCount: 4,
+      skillsCount: 16,
+      kpis: [
+        { value: 'Sem 3', label: 'BS AI at FAST-NUCES' },
+        { value: '1.5 Yrs', label: 'Software Engineering in China' },
+        { value: '5+', label: 'Frontend & Core Languages' },
+      ],
+      domains: [
+        {
+          id: 'frontend',
+          title: 'Frontend Development',
+          subtitle: 'Responsive layouts, clean components, and interactive UI state.',
+          badge: '🎨',
+          diagram: 'ui-flow',
+          skills: [
+            { name: 'HTML5', dot: true },
+            { name: 'CSS3 / Tailwind', dot: true },
+            { name: 'JavaScript', dot: true },
+            { name: 'Responsive UI', dot: false },
+          ],
+        },
+        {
+          id: 'core',
+          title: 'Programming Foundations',
+          subtitle: 'Procedural C, OOP in C++ & Java, and algorithmic problem solving.',
+          badge: '💻',
+          diagram: 'code-routes',
+          skills: [
+            { name: 'C', dot: true },
+            { name: 'C++', dot: true },
+            { name: 'Java', dot: true },
+            { name: 'OOP & DSA', dot: false },
+          ],
+        },
+        {
+          id: 'dld',
+          title: 'Digital Logic Design (DLD)',
+          subtitle: 'Combinational & sequential circuits, latches, and buzzer lockout logic.',
+          badge: '🔌',
+          diagram: 'logic-grid',
+          skills: [
+            { name: 'Logic Gates', dot: true },
+            { name: 'Latches & Flip-Flops', dot: true },
+            { name: 'Boolean Algebra', dot: false },
+            { name: 'K-Maps', dot: false },
+          ],
+        },
+        {
+          id: 'python-cv',
+          title: 'Python & Vision Prototypes',
+          subtitle: 'Scripting, data helpers, and drone fire-detection workflows.',
+          badge: '🛸',
+          diagram: 'pipeline-flow',
+          skills: [
+            { name: 'Python', dot: true },
+            { name: 'OpenCV Basics', dot: false },
+            { name: 'Telemetry Logic', dot: true },
+            { name: 'Git / GitHub', dot: false },
+          ],
+        },
+      ],
+      languages: [
+        { code: 'PY', name: 'Python' },
+        { code: 'C', name: 'C' },
+        { code: 'C++', name: 'C++' },
+        { code: 'JV', name: 'Java' },
+        { code: 'JS', name: 'JavaScript' },
+      ],
+      tooling: [
+        { code: 'UI', name: 'HTML / CSS' },
+        { code: 'GIT', name: 'Git & GitHub' },
+        { code: 'IDE', name: 'VS Code' },
+        { code: 'CLI', name: 'Linux / Shell' },
+      ],
+      experiencePills: ['HTML/CSS', 'JavaScript', 'C', 'C++', 'Java', 'Python', 'DLD Circuits', 'Git'],
+      experience: [
+        {
+          title: 'BS AI (Semester 3) — FAST-NUCES',
+          desc: 'Studying core AI/CS coursework, OOP, digital logic design, and frontend engineering while building structured lab projects.',
+        },
+        {
+          title: 'Software Engineering Study (1.5 Years) — China',
+          desc: 'Completed 1.5 years of software engineering study and collaborative prototyping, including a Drone & Fire Detector concept.',
+        },
+        {
+          title: 'Frontend & Academic Lab Builds',
+          desc: 'Built responsive web interfaces, C/C++/Java console programs, and hardware-logic buzzer simulations.',
+        },
+      ],
+      projects: [
+        {
+          title: 'DLD Quiz Buzzer System',
+          tag: 'Academic Project • DLD',
+          diagram: 'Inputs ──▶ Latch Lockout ──▶ Winner LED',
+          summary:
+            'Digital logic buzzer circuit designed to lock out late contestant triggers and indicate the first responder cleanly.',
+          stack: ['Logic Gates', 'SR/D Latches', 'Flip-Flops', 'Truth Tables'],
+        },
+        {
+          title: 'Drone & Fire Detector',
+          tag: 'China Study Project',
+          diagram: 'Aerial Stream ──▶ Flame/Smoke Cue ──▶ Alert',
+          summary:
+            'Prototype developed during 1.5 years of software engineering study in China, pairing drone telemetry concepts with fire-detection alerts.',
+          stack: ['Python', 'C / C++', 'Computer Vision', 'Telemetry'],
+        },
+      ],
+      fallbackRepos: [
+        {
+          name: 'dld-quiz-buzzer-system',
+          description: 'Digital logic lockout buzzer circuit notes and simulation.',
+          language: 'HTML',
+          stargazers_count: 18,
+          html_url: 'https://github.com/Huzaifa-Nasir-123',
+        },
+        {
+          name: 'drone-fire-detector',
+          description: 'Aerial fire-detection prototype from 1.5 years in China.',
+          language: 'Python',
+          stargazers_count: 24,
+          html_url: 'https://github.com/Huzaifa-Nasir-123',
+        },
+        {
+          name: 'fast-oop-java-cpp',
+          description: 'Semester 3 OOP and data-structure exercises in C++ and Java.',
+          language: 'C++',
+          stargazers_count: 12,
+          html_url: 'https://github.com/Huzaifa-Nasir-123',
+        },
+        {
+          name: 'frontend-ui-kit',
+          description: 'Responsive landing pages and component layouts.',
+          language: 'JavaScript',
+          stargazers_count: 15,
+          html_url: 'https://github.com/Huzaifa-Nasir-123',
+        },
+      ],
+    };
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(successMsg);
+      } catch {
+        showToast('Copy unavailable in this browser context');
+      }
+    }
+
+    function renderSocialIcon(type) {
+      if (type === 'github') {
+        return '<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>';
+      }
+      if (type === 'linkedin') return '<span class="font-mono text-xs font-bold">in</span>';
+      return '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';
+    }
+
+    function syntaxHighlightJson(obj) {
+      return JSON.stringify(obj, null, 2)
+        .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
+        .replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?)/g, (m) =>
+          /:$/.test(m) ? `<span class="json-key">${m}</span>` : `<span class="json-str">${m}</span>`
+        )
+        .replace(/([{}\[\],:])/g, '<span class="json-punc">$1</span>');
+    }
+
+    function renderDiagram(type) {
+      if (type === 'ui-flow') {
+        return `
+          <div class="rounded-xl border border-white/10 bg-black/35 p-4 font-mono text-xs">
+            <div class="flex items-center justify-between pb-3 text-[11px]" style="color: var(--text-secondary);">
+              <span>frontend_shell.ui</span>
+              <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-emerald-300">● responsive</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2 py-1">
+              <span class="rounded-lg border border-white/15 px-2.5 py-1">HTML/CSS</span>
+              <span class="rounded-lg border border-coral/70 bg-coral/15 px-3 py-1.5 font-semibold text-coral">UI State</span>
+              <span class="rounded-lg border border-white/15 px-2.5 py-1">Mobile View</span>
+            </div>
+          </div>
+        `;
+      }
+      if (type === 'code-routes') {
+        return `
+          <div class="space-y-2 rounded-xl border border-white/10 bg-black/35 p-4 font-mono text-xs">
+            <div class="flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.02] px-3 py-1.5"><span class="text-amber-300">C</span><span style="color: var(--text-secondary);">pointers & buffers</span><span class="text-emerald-400">OK</span></div>
+            <div class="flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.02] px-3 py-1.5"><span class="text-amber-300">C++</span><span style="color: var(--text-secondary);">STL & classes</span><span class="text-emerald-400">OK</span></div>
+            <div class="flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.02] px-3 py-1.5"><span class="text-amber-300">JAVA</span><span style="color: var(--text-secondary);">OOP modules</span><span class="text-emerald-400">OK</span></div>
+          </div>
+        `;
+      }
+      if (type === 'logic-grid') {
+        const cells = Array.from({ length: 24 }, (_, i) => {
+          const hot = i === 6 || i === 15;
+          return `<span class="h-3 rounded-[3px]" style="background:${hot ? 'rgba(255,123,84,0.85)' : 'rgba(255,179,71,0.22)'}"></span>`;
+        }).join('');
+        return `<div class="rounded-xl border border-white/10 bg-black/35 p-4"><div class="mb-2 flex justify-between font-mono text-[11px]"><span style="color: var(--text-secondary);">dld.latch</span><span class="text-amber-300">lockout_active</span></div><div class="grid grid-cols-8 gap-1.5">${cells}</div></div>`;
+      }
+      return `
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/35 p-4 font-mono text-xs">
+          <span class="rounded-lg border border-white/15 px-2.5 py-1.5">camera</span>
+          <span class="flow-dot h-2 w-2 rounded-full bg-coral"></span>
+          <span class="rounded-lg border border-coral/60 bg-coral/15 px-2.5 py-1.5 text-coral">fire_cue</span>
+          <span class="flow-dot h-2 w-2 rounded-full bg-amber"></span>
+          <span class="rounded-lg border border-white/15 px-2.5 py-1.5">alert</span>
+        </div>
+      `;
+    }
+
+    function startFocusTypewriter() {
+      const target = document.getElementById('hero-focus-typed');
+      if (!target) return;
+
+      const items = PORTFOLIO_CONFIG.focusItems && PORTFOLIO_CONFIG.focusItems.length
+        ? PORTFOLIO_CONFIG.focusItems
+        : [PORTFOLIO_CONFIG.focusHighlight];
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        target.textContent = items.join(', ');
+        return;
+      }
+
+      let itemIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+
+      const step = () => {
+        const current = items[itemIdx];
+        if (!deleting) {
+          charIdx += 1;
+          target.textContent = current.slice(0, charIdx);
+          if (charIdx >= current.length) {
+            deleting = true;
+            setTimeout(step, 1100);
+            return;
+          }
+          setTimeout(step, 85);
+        } else {
+          charIdx -= 1;
+          target.textContent = current.slice(0, charIdx);
+          if (charIdx <= 0) {
+            deleting = false;
+            itemIdx = (itemIdx + 1) % items.length;
+            setTimeout(step, 260);
+            return;
+          }
+          setTimeout(step, 45);
+        }
+      };
+
+      step();
+    }
+
+    function hydrateTemplate() {
+      document.getElementById('brand-monogram').textContent = PORTFOLIO_CONFIG.monogram;
+      document.getElementById('brand-name').textContent = PORTFOLIO_CONFIG.name;
+      document.getElementById('hero-greeting').textContent = PORTFOLIO_CONFIG.greeting;
+      document.getElementById('hero-headline').textContent = PORTFOLIO_CONFIG.headline;
+      document.getElementById('hero-role').textContent = PORTFOLIO_CONFIG.role;
+      document.getElementById('hero-summary').textContent = PORTFOLIO_CONFIG.summary;
+
+      document.getElementById('social-links').innerHTML = PORTFOLIO_CONFIG.socials
+        .map((s) => `
+          <a href="${s.href}" target="${s.href.startsWith('mailto:') ? '_self' : '_blank'}" rel="noopener noreferrer" aria-label="${s.label}"
+             class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:border-coral/60 hover:text-coral">
+            ${renderSocialIcon(s.icon)}
+          </a>
+        `).join('');
+
+      document.getElementById('profile-json-code').innerHTML = syntaxHighlightJson(PORTFOLIO_CONFIG.profileJson);
+      document.getElementById('about-heading').textContent = PORTFOLIO_CONFIG.about.heading;
+      document.getElementById('about-paragraphs').innerHTML = PORTFOLIO_CONFIG.about.paragraphs.map((p) => `<p>${p}</p>`).join('');
+
+      document.getElementById('skills-meta').innerHTML = `
+        <span><strong style="color: var(--text-primary);">${PORTFOLIO_CONFIG.domainsCount}</strong> domains</span>
+        <span>/</span>
+        <span><strong style="color: var(--text-primary);">${PORTFOLIO_CONFIG.skillsCount}</strong> skills</span>
+      `;
+
+      document.getElementById('kpi-grid').innerHTML = PORTFOLIO_CONFIG.kpis
+        .map((k) => `
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-2xl font-extrabold text-gradient">${k.value}</div>
+            <div class="mt-1 text-sm" style="color: var(--text-secondary);">${k.label}</div>
+          </div>
+        `).join('');
+
+      document.getElementById('domain-cards-grid').innerHTML = PORTFOLIO_CONFIG.domains
+        .map((d) => `
+          <article class="glass-card flex flex-col justify-between gap-5 rounded-2xl p-6">
+            <div class="space-y-4">
+              <div class="flex items-start gap-4">
+                <div class="btn-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl text-slate-950">${d.badge}</div>
+                <div>
+                  <h3 class="text-xl font-bold">${d.title}</h3>
+                  <p class="mt-1 text-sm leading-relaxed" style="color: var(--text-secondary);">${d.subtitle}</p>
+                </div>
+              </div>
+              ${renderDiagram(d.diagram)}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${d.skills.map((sk) => `<span class="skill-pill rounded-xl px-3 py-1.5 font-mono text-xs">${sk.dot ? '<span class="skill-dot"></span>' : ''}${sk.name}</span>`).join('')}
+            </div>
+          </article>
+        `).join('');
+
+      document.getElementById('languages-grid').innerHTML = PORTFOLIO_CONFIG.languages
+        .map((l) => `<div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-center"><div class="font-mono text-sm font-bold text-coral">${l.code}</div><div class="mt-1 text-xs">${l.name}</div></div>`).join('');
+
+      document.getElementById('tooling-grid').innerHTML = PORTFOLIO_CONFIG.tooling
+        .map((t) => `<div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-center"><div class="font-mono text-sm font-bold text-amber-300">${t.code}</div><div class="mt-1 text-xs">${t.name}</div></div>`).join('');
+
+      document.getElementById('experience-pills').innerHTML = PORTFOLIO_CONFIG.experiencePills
+        .map((p) => `<span class="skill-pill rounded-xl px-3 py-1.5 font-mono text-xs">${p}</span>`).join('');
+
+      document.getElementById('experience-timeline').innerHTML = PORTFOLIO_CONFIG.experience
+        .map((e) => `
+          <div class="relative rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+            <span class="absolute -left-[29px] top-6 h-3.5 w-3.5 rounded-full border-2 border-coral bg-obsidian"></span>
+            <h3 class="text-lg font-bold">${e.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed" style="color: var(--text-secondary);">${e.desc}</p>
+          </div>
+        `).join('');
+
+      document.getElementById('projects-grid').innerHTML = PORTFOLIO_CONFIG.projects
+        .map((p) => `
+          <article class="glass-card flex flex-col justify-between gap-4 rounded-2xl p-6">
+            <div>
+              <div class="mb-4 flex h-28 items-center justify-center rounded-xl border border-white/10 bg-black/35 px-4 font-mono text-xs text-coral">
+                ${p.diagram}
+              </div>
+              <span class="rounded-full bg-coral/15 px-3 py-1 font-mono text-xs text-coral">${p.tag}</span>
+              <h3 class="mt-3 text-xl font-bold">${p.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-secondary);">${p.summary}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${p.stack.map((s) => `<span class="skill-pill rounded-xl px-3 py-1 font-mono text-xs">${s}</span>`).join('')}
+            </div>
+          </article>
+        `).join('');
+
+      document.getElementById('contact-email-text').textContent = PORTFOLIO_CONFIG.email;
+      document.getElementById('contact-email-link').href = `mailto:${PORTFOLIO_CONFIG.email}`;
+      document.getElementById('github-username-input').value = PORTFOLIO_CONFIG.githubUsername;
+
+      // Footer hydration
+      document.getElementById('footer-monogram').textContent = PORTFOLIO_CONFIG.monogram;
+      document.getElementById('footer-name').textContent = PORTFOLIO_CONFIG.name;
+      document.getElementById('footer-subtitle').textContent = PORTFOLIO_CONFIG.footerSubtitle;
+      document.getElementById('footer-gh-link').href = `https://github.com/${PORTFOLIO_CONFIG.githubUsername}`;
+      document.getElementById('footer-li-link').href = PORTFOLIO_CONFIG.linkedinUrl;
+      document.getElementById('footer-mail-link').href = `mailto:${PORTFOLIO_CONFIG.email}`;
+      document.getElementById('footer-copyright-name').textContent = PORTFOLIO_CONFIG.name;
+      document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+    }
+
+    function renderFallbackGitHub(username, reason) {
+      document.getElementById('github-status').textContent = reason;
+      document.getElementById('github-profile-card').innerHTML = `
+        <div class="flex items-center gap-4">
+          <img src="${PORTFOLIO_CONFIG.avatarUrl}" alt="${PORTFOLIO_CONFIG.name}" class="h-16 w-16 rounded-full border-2 border-coral/60 object-cover" />
+          <div>
+            <h3 class="text-lg font-bold">${PORTFOLIO_CONFIG.name}</h3>
+            <p class="font-mono text-xs" style="color: var(--text-secondary);">@${username} · Sample Telemetry</p>
+          </div>
+        </div>
+        <div class="mt-5 grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><div class="text-lg font-bold">12</div><div class="font-mono text-[11px]" style="color: var(--text-secondary);">Repos</div></div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><div class="text-lg font-bold">5</div><div class="font-mono text-[11px]" style="color: var(--text-secondary);">Languages</div></div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><div class="text-lg font-bold">1.5+</div><div class="font-mono text-[11px]" style="color: var(--text-secondary);">Years</div></div>
+        </div>
+      `;
+      document.getElementById('github-repos-grid').innerHTML = PORTFOLIO_CONFIG.fallbackRepos
+        .map((r) => `
+          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="glass-card flex flex-col justify-between rounded-2xl p-4 transition hover:border-coral/60">
+            <div>
+              <div class="truncate font-mono text-sm font-semibold text-coral">${r.name}</div>
+              <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed" style="color: var(--text-secondary);">${r.description}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between font-mono text-[11px]" style="color: var(--text-secondary);">
+              <span>${r.language}</span>
+              <span>★ ${r.stargazers_count}</span>
+            </div>
+          </a>
+        `).join('');
+    }
+
+    async function loadGitHubData(username) {
+      const cleanUser = (username || '').trim() || 'Huzaifa-Nasir-123';
+      const statusEl = document.getElementById('github-status');
+      statusEl.textContent = `Loading GitHub data for @${cleanUser}...`;
+      try {
+        const [userRes, reposRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}`),
+          fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}/repos?sort=updated&per_page=6`),
+        ]);
+        if (!userRes.ok || !reposRes.ok) throw new Error(`HTTP ${userRes.status}`);
+        const user = await userRes.json();
+        const repos = await reposRes.json();
+        const langCounts = {};
+        repos.forEach((r) => { if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1; });
+        const topLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        const totalLangs = Object.values(langCounts).reduce((a, b) => a + b, 0) || 1;
+        const palette = ['#ffb347', '#ff7b54', '#ff5e7e'];
+        statusEl.textContent = `Synced live profile for @${user.login}`;
+        document.getElementById('github-profile-card').innerHTML = `
+          <div class="flex items-center gap-4">
+            <img src="${user.avatar_url || PORTFOLIO_CONFIG.avatarUrl}" alt="${user.login}" class="h-16 w-16 rounded-full border-2 border-coral/60 object-cover" />
+            <div>
+              <h3 class="text-lg font-bold">${user.name || PORTFOLIO_CONFIG.name}</h3>
+              <p class="font-mono text-xs" style="color: var(--text-secondary);">@${user.login}</p>
+            </div>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed" style="color: var(--text-secondary);">${user.bio || PORTFOLIO_CONFIG.summary}</p>
+          <div class="mt-5 grid grid-cols-3 gap-2.5 text-center">
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><div class="text-lg font-bold">${user.public_repos}</div><div class="font-mono text-[11px]" style="color: var(--text-secondary);">Repos</div></div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><div class="text-lg font-bold">${topLangs.length || 1}</div><div class="font-mono text-[11px]" style="color: var(--text-secondary);">Languages</div></div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3"><div class="text-lg font-bold">${user.followers}</div><div class="font-mono text-[11px]" style="color: var(--text-secondary);">Followers</div></div>
+          </div>
+          <div class="mt-5 flex h-2.5 overflow-hidden rounded-full bg-white/10">
+            ${topLangs.length ? topLangs.map(([, c], i) => `<div style="width:${Math.max(12, Math.round((c / totalLangs) * 100))}%; background:${palette[i % palette.length]}"></div>`).join('') : '<div class="w-full bg-coral"></div>'}
+          </div>
+          <a href="${user.html_url}" target="_blank" rel="noopener noreferrer" class="btn-gradient mt-5 flex w-full items-center justify-center rounded-xl py-2.5 text-sm font-semibold text-slate-950 transition">Follow on GitHub</a>
+        `;
+        document.getElementById('github-repos-grid').innerHTML = (repos.length ? repos.slice(0, 4) : PORTFOLIO_CONFIG.fallbackRepos)
+          .map((r) => `
+            <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="glass-card flex flex-col justify-between rounded-2xl p-4 transition hover:border-coral/60">
+              <div>
+                <div class="truncate font-mono text-sm font-semibold text-coral">${r.name}</div>
+                <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed" style="color: var(--text-secondary);">${r.description || 'Repository without description.'}</p>
+              </div>
+              <div class="mt-4 flex items-center justify-between font-mono text-[11px]" style="color: var(--text-secondary);">
+                <span>${r.language || 'Code'}</span>
+                <span>★ ${r.stargazers_count ?? 0}</span>
+              </div>
+            </a>
+          `).join('');
+      } catch {
+        renderFallbackGitHub(cleanUser, `Showing sample telemetry (GitHub API unavailable for @${cleanUser}).`);
+      }
+    }
+
+    function initNetworkCanvas() {
+      const canvas = document.getElementById('network-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, nodes = [];
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(44, Math.max(18, Math.floor(width / 36)));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width, y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32, r: Math.random() * 2 + 1.2,
+        }));
+      }
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.strokeStyle = isDark ? 'rgba(255,123,84,0.11)' : 'rgba(255,123,84,0.16)';
+        ctx.fillStyle = isDark ? 'rgba(255,158,100,0.4)' : 'rgba(255,123,84,0.45)';
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            if (Math.hypot(n.x - m.x, n.y - m.y) < 140) {
+              ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+            }
+          }
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      resize(); window.addEventListener('resize', resize); requestAnimationFrame(tick);
+    }
+
+    function updateThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').innerHTML = isDark
+        ? '<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>'
+        : '<svg class="h-5 w-5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>';
+    }
+
+    function bindEvents() {
+      updateThemeIcon();
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        updateThemeIcon();
+        showToast(document.documentElement.classList.contains('dark') ? 'Dark theme enabled' : 'Light theme enabled');
+      });
+
+      const drawer = document.getElementById('mobile-drawer');
+      const closeDrawer = () => drawer.classList.add('hidden');
+      document.getElementById('drawer-open').addEventListener('click', () => drawer.classList.remove('hidden'));
+      document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+      document.querySelectorAll('.drawer-link').forEach((a) => a.addEventListener('click', closeDrawer));
+
+      document.getElementById('copy-json-btn').addEventListener('click', () =>
+        copyTextToClipboard(JSON.stringify(PORTFOLIO_CONFIG.profileJson, null, 2), 'Copied profile.json')
+      );
+      document.getElementById('copy-email-btn').addEventListener('click', () =>
+        copyTextToClipboard(PORTFOLIO_CONFIG.email, 'Copied email address')
+      );
+
+      document.getElementById('download-resume-btn').addEventListener('click', () => {
+        const content = [
+          `${PORTFOLIO_CONFIG.name} — ${PORTFOLIO_CONFIG.role}`,
+          `Email: ${PORTFOLIO_CONFIG.email}`,
+          `GitHub: https://github.com/${PORTFOLIO_CONFIG.githubUsername}`,
+          '',
+          PORTFOLIO_CONFIG.summary,
+          '',
+          'PROJECTS',
+          ...PORTFOLIO_CONFIG.projects.map((p) => `- ${p.title}: ${p.summary}`),
+        ].join('\n');
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = PORTFOLIO_CONFIG.resumeFilename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded resume');
+      });
+
+      const msgInput = document.getElementById('c-msg');
+      msgInput.addEventListener('input', () => {
+        document.getElementById('msg-char-count').textContent = `${msgInput.value.length}/2000`;
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const body = encodeURIComponent(`From: ${name} (${email})\n\n${msgInput.value.trim()}`);
+        window.location.href = `mailto:${PORTFOLIO_CONFIG.email}?subject=${encodeURIComponent('Portfolio Inquiry')}&body=${body}`;
+        showToast('Opening mail client');
+      });
+
+      document.getElementById('github-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        loadGitHubData(document.getElementById('github-username-input').value);
+      });
+
+      const updateClock = () => {
+        const now = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
+        document.getElementById('live-clock').textContent = `${now} GMT+5 local time`;
+      };
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      window.addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        document.getElementById('scroll-progress').style.width = `${pct}%`;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateTemplate();
+      bindEvents();
+      initNetworkCanvas();
+      startFocusTypewriter();
+      loadGitHubData(PORTFOLIO_CONFIG.githubUsername);
+    });
+  </script>
+</body>
+</html>
